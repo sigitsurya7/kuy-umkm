@@ -1,0 +1,54 @@
+# Local development services (run with Docker — on this machine via Kiri).
+#
+#   npm run db:up    — start PostgreSQL, wait until healthy, configure runtime roles
+#   npm run db:down  — stop it (data is kept in the `pgdata` volume)
+#   docker compose --profile s3 up -d --wait s3
+#                    — optional S3-compatible storage (SeaweedFS) on 127.0.0.1:8333 for
+#                      testing STORAGE_DRIVER=s3 locally. Development only: it runs
+#                      without S3 authentication. Create the bucket once with
+#                      `npm run storage:check -- --create-bucket`.
+#
+# Same port and credentials as .env.example, so DATABASE_URL / APP_DATABASE_URL /
+# SYSTEM_DATABASE_URL work unchanged. Production uses a managed or self-hosted
+# PostgreSQL server instead (docs/deployment.md).
+name: umkm-platform
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${LOCAL_PG_PASSWORD:-postgres}
+      POSTGRES_DB: umkm_dev
+      # UTF8 so any product name can be stored; C collation like the embedded cluster.
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+    ports:
+      - "127.0.0.1:${LOCAL_PG_PORT:-54329}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d umkm_dev"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  # Optional: S3-compatible object storage, standing in for Cloudflare R2 / AWS S3.
+  # SeaweedFS rather than MinIO: the MinIO images could not be pulled here.
+  s3:
+    profiles: ["s3"]
+    image: chrislusf/seaweedfs:latest
+    command: server -dir=/data -s3 -s3.port=8333 -ip.bind=0.0.0.0
+    ports:
+      - "127.0.0.1:8333:8333"
+    volumes:
+      - s3data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8333/ || exit 1"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+
+volumes:
+  pgdata:
+  s3data:

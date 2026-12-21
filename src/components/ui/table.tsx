@@ -46,14 +46,14 @@ function Table({ className, cards = false, ...props }: React.ComponentProps<"tab
  * phones (the cards carry their own borders).
  */
 function TableFrame({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="table-frame" className={cn("md:rounded-lg md:border", className)} {...props} />
+  return <div data-slot="table-frame" className={cn("md:overflow-hidden md:rounded-xl md:border md:shadow-xs", className)} {...props} />
 }
 
 function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
   return (
     <thead
       data-slot="table-header"
-      className={cn("[&_tr]:border-b in-data-[cards]:max-md:hidden", className)}
+      className={cn("bg-muted/50 [&_tr]:border-b [&_tr]:hover:bg-transparent in-data-[cards]:max-md:hidden", className)}
       {...props}
     />
   )
@@ -105,7 +105,7 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
     <th
       data-slot="table-head"
       className={cn(
-        "h-10 px-2 text-left align-middle font-medium whitespace-nowrap text-foreground [&:has([role=checkbox])]:pr-0",
+        "h-10 px-3 text-left align-middle text-xs font-semibold tracking-wide whitespace-nowrap text-muted-foreground uppercase [&:has([role=checkbox])]:pr-0",
         className
       )}
       {...props}
@@ -141,7 +141,7 @@ function TableCell({
       data-slot="table-cell"
       data-label={label}
       className={cn(
-        "p-2 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0",
+        "px-3 py-2.5 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0",
         "in-data-[cards]:max-md:col-span-full in-data-[cards]:max-md:flex in-data-[cards]:max-md:min-w-0 in-data-[cards]:max-md:items-baseline in-data-[cards]:max-md:justify-between in-data-[cards]:max-md:gap-4 in-data-[cards]:max-md:p-0 in-data-[cards]:max-md:whitespace-normal",
         "in-data-[cards]:max-md:data-[label]:before:shrink-0 in-data-[cards]:max-md:data-[label]:before:text-muted-foreground in-data-[cards]:max-md:data-[label]:before:content-[attr(data-label)]",
         card && CARD_PLACEMENT[card],

@@ -28,7 +28,7 @@ async function Members({ params }: { params: PageProps<"/t/[tenantSlug]/members"
   if (!ctx.permissions.has("members.manage")) {
     return (
       <div>
-        <h1 className="text-xl font-semibold tracking-tight">Anggota tim</h1>
+        <h1 className="text-[1.375rem] leading-tight font-bold tracking-tight md:text-2xl">Anggota tim</h1>
         <p className="mt-2 text-sm text-muted-foreground">Anda tidak memiliki akses untuk mengelola anggota tim.</p>
       </div>
     );
@@ -39,7 +39,7 @@ async function Members({ params }: { params: PageProps<"/t/[tenantSlug]/members"
     <div className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight">Anggota tim</h1>
+          <h1 className="text-[1.375rem] leading-tight font-bold tracking-tight md:text-2xl">Anggota tim</h1>
           <p className="mt-1 text-sm text-muted-foreground">
             Atur siapa saja yang dapat mengelola bisnis ini dan apa yang boleh mereka lakukan.
           </p>

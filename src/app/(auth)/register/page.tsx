@@ -12,7 +12,7 @@ export default function RegisterPage() {
       <Suspense>
         <RedirectIfSignedIn />
       </Suspense>
-      <h1 className="text-xl font-semibold tracking-tight">Buat akun</h1>
+      <h1 className="text-[1.375rem] leading-tight font-bold tracking-tight md:text-2xl">Buat akun</h1>
       <p className="mt-1 text-sm text-muted-foreground">
         Setelah mendaftar, Anda akan membuat bisnis pertama dan mendapat alamat website gratis.
       </p>

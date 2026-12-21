@@ -1,3 +1,4 @@
+import { Notice } from "@/components/app/notice";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -53,10 +54,10 @@ async function Order({ params }: { params: Props["params"] }) {
       />
 
       {o.needsAttention && (
-        <p className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+        <Notice tone="warning">
           Pesanan ini perlu diperiksa. Lihat riwayat di bawah untuk penyebabnya (misalnya dibayar setelah kedaluwarsa atau jumlah pembayaran tidak
           cocok).
-        </p>
+        </Notice>
       )}
       {o.expiresAt && (
         <p className="text-sm text-muted-foreground">
@@ -68,8 +69,8 @@ async function Order({ params }: { params: Props["params"] }) {
       <OrderActions endpoint={endpoint} actions={o.actions} status={o.status} />
 
       {/* Phones: items, then buyer/shipping, then history. Desktop: items and history left, details right. */}
-      <div className="grid gap-6 lg:grid-cols-[1fr_20rem] lg:grid-rows-[auto_1fr]">
-        <div className="lg:col-start-1">
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_20rem] xl:grid-rows-[auto_1fr]">
+        <div className="min-w-0 xl:col-start-1">
           <TableFrame>
             <Table cards>
               <TableHeader>
@@ -117,7 +118,7 @@ async function Order({ params }: { params: Props["params"] }) {
           </TableFrame>
         </div>
 
-        <div className="lg:col-start-1">
+        <div className="xl:col-start-1">
           <section className="space-y-2">
             <h2 className="font-semibold">Riwayat</h2>
             <ol className="space-y-3 border-l pl-4 text-sm">
@@ -133,7 +134,7 @@ async function Order({ params }: { params: Props["params"] }) {
           </section>
         </div>
 
-        <aside className="space-y-4 text-sm max-lg:row-start-2 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:space-y-6">
+        <aside className="space-y-4 text-sm max-xl:row-start-2 xl:col-start-2 xl:row-span-2 xl:row-start-1 xl:space-y-6">
           <section className="space-y-1 rounded-xl border p-4 md:rounded-lg">
             <h2 className="font-semibold">Pembeli</h2>
             <p>{o.customerName}</p>

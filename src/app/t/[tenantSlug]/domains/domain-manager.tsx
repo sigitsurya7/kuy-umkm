@@ -1,6 +1,6 @@
 "use client";
 
-import { Copy } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Copy } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -35,9 +35,9 @@ type Domain = {
 type Targets = { cname: string | null; a: string[] };
 type Routing = { ok: boolean; found: { cname: string[]; a: string[] }; configured: boolean };
 
-const STATUS: Record<Domain["status"], { label: string; variant: "default" | "secondary" | "outline" | "destructive" }> = {
-  ACTIVE: { label: "Aktif", variant: "default" },
-  PENDING_VERIFICATION: { label: "Menunggu verifikasi", variant: "secondary" },
+const STATUS: Record<Domain["status"], { label: string; variant: "success" | "warning" | "outline" | "destructive" }> = {
+  ACTIVE: { label: "Aktif", variant: "success" },
+  PENDING_VERIFICATION: { label: "Menunggu verifikasi", variant: "warning" },
   FAILED: { label: "Verifikasi gagal", variant: "destructive" },
   DISABLED: { label: "Nonaktif", variant: "outline" },
 };
@@ -241,8 +241,8 @@ function RoutingResult({ routing }: { routing: Routing }) {
   if (!routing.configured) return <p className="text-sm text-muted-foreground">Tujuan DNS platform belum dikonfigurasi oleh admin, jadi pengarahan domain tidak bisa diperiksa.</p>;
   const found = [...routing.found.cname.map((c) => `CNAME ${c}`), ...routing.found.a.map((a) => `A ${a}`)].join(", ") || "tidak ada";
   return routing.ok ? (
-    <p className="text-sm text-emerald-700">Domain sudah mengarah ke platform.</p>
+    <p className="flex items-center gap-1.5 text-sm font-medium text-success"><CheckCircle2 className="size-4" aria-hidden /> Domain sudah mengarah ke platform.</p>
   ) : (
-    <p className="text-sm text-amber-700">Domain belum mengarah ke platform (ditemukan: {found}).</p>
+    <p className="flex items-center gap-1.5 text-sm font-medium text-warning"><AlertTriangle className="size-4 shrink-0" aria-hidden /> Domain belum mengarah ke platform (ditemukan: {found}).</p>
   );
 }

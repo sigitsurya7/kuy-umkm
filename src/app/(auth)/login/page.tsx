@@ -12,7 +12,7 @@ export default function LoginPage() {
       <Suspense>
         <RedirectIfSignedIn />
       </Suspense>
-      <h1 className="text-xl font-semibold tracking-tight">Masuk ke akun Anda</h1>
+      <h1 className="text-[1.375rem] leading-tight font-bold tracking-tight md:text-2xl">Masuk ke akun Anda</h1>
       <p className="mt-1 text-sm text-muted-foreground">Kelola bisnis, pesanan, dan website toko Anda.</p>
       <div className="mt-6">
         <Suspense>

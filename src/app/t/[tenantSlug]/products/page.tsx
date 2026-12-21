@@ -102,7 +102,7 @@ async function Products({ params, searchParams }: Props) {
                     </Link>
                   </TableCell>
                   <TableCell label="Status" className="hidden sm:table-cell">
-                    <Badge variant={p.status === "PUBLISHED" ? "secondary" : "outline"}>{PRODUCT_STATUS_LABEL[p.status]}</Badge>
+                    <Badge variant={p.status === "PUBLISHED" ? "success" : "outline"}>{PRODUCT_STATUS_LABEL[p.status]}</Badge>
                   </TableCell>
                   <TableCell label="Harga" className="text-right tabular-nums">
                     {p.priceMin === p.priceMax ? formatRupiah(p.priceMin) : `${formatRupiah(p.priceMin)} – ${formatRupiah(p.priceMax)}`}

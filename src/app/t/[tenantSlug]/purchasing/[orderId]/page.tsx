@@ -1,12 +1,11 @@
+import { PoStatusBadge } from "../po-status-badge";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { NoAccess, PageHeader } from "@/components/app/page-header";
-import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableFrame, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatDate, formatDateTime, formatRupiah } from "@/lib/format";
 import { loadOr404, requirePageTenant } from "@/server/http/page-auth";
-import { PO_STATUS_LABEL } from "@/server/modules/inventory/labels";
 import { getPurchaseOrder } from "@/server/modules/inventory/purchase-order.service";
 import { listTrackedVariants } from "@/server/modules/inventory/stock.service";
 import { listSuppliers } from "@/server/modules/inventory/supplier.service";
@@ -53,7 +52,7 @@ async function PurchaseOrder({ params }: { params: Props["params"] }) {
         }
         actions={
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="outline">{PO_STATUS_LABEL[po.status]}</Badge>
+            <PoStatusBadge status={po.status} />
             <OrderStatusActions endpoint={endpoint} canOrder={isDraft} canCancel={isDraft || po.status === "ORDERED"} />
           </div>
         }

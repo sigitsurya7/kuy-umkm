@@ -1,3 +1,4 @@
+import { Notice } from "@/components/app/notice";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -40,12 +41,12 @@ async function Orders({ params, searchParams }: Props) {
     <div className="space-y-6">
       <PageHeader title="Pesanan" description="Pesanan dari toko online Anda, lewat WhatsApp maupun pembayaran online." />
       {result.attentionCount > 0 && !q.attention && (
-        <p className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+        <Notice tone="warning">
           {result.attentionCount} pesanan perlu diperiksa (misalnya dibayar setelah kedaluwarsa).{" "}
           <Link href={`${base}?attention=1`} className="font-medium underline">
             Tampilkan
           </Link>
-        </p>
+        </Notice>
       )}
       <SearchForm q={q.q} placeholder="Nomor, nama, atau nomor HP">
         <NativeSelect name="status" defaultValue={q.status ?? ""} aria-label="Status" className="w-44">

@@ -14,7 +14,7 @@ export default function AccountPage() {
         <Link href="/dashboard" className="text-sm text-muted-foreground hover:text-foreground max-md:-my-3 max-md:inline-block max-md:py-3">
           ← Bisnis Anda
         </Link>
-        <h1 className="mt-2 text-xl font-semibold tracking-tight">Akun</h1>
+        <h1 className="mt-2 text-[1.375rem] leading-tight font-bold tracking-tight md:text-2xl">Akun</h1>
       </div>
       <Suspense fallback={<Skeleton className="h-40 w-full" />}>
         <Account />

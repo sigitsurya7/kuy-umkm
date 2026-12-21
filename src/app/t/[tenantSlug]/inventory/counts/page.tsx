@@ -73,7 +73,7 @@ async function Counts({ params, searchParams }: Props) {
                     <span className="block text-xs text-muted-foreground">{c.lineCount} produk</span>
                   </TableCell>
                   <TableCell card="aside">
-                    <Badge variant={c.status === "DRAFT" ? "secondary" : "outline"}>{COUNT_STATUS_LABEL[c.status]}</Badge>
+                    <Badge variant={c.status === "DRAFT" ? "warning" : "success"}>{COUNT_STATUS_LABEL[c.status]}</Badge>
                   </TableCell>
                   <TableCell label="Dibuat" className="hidden text-xs text-muted-foreground sm:table-cell">{formatDateTime(c.createdAt)}</TableCell>
                 </TableRow>

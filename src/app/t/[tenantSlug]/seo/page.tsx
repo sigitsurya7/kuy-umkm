@@ -23,9 +23,9 @@ const GROUPS: Record<Check["group"], string> = {
 
 const GROUP_ORDER: Check["group"][] = ["website", "business", "products", "platform"];
 
-const STATUS: Record<CheckStatus, { label: string; variant: "default" | "secondary" | "destructive" }> = {
-  pass: { label: "Beres", variant: "secondary" },
-  warn: { label: "Perlu dilengkapi", variant: "default" },
+const STATUS: Record<CheckStatus, { label: string; variant: "success" | "warning" | "destructive" }> = {
+  pass: { label: "Beres", variant: "success" },
+  warn: { label: "Perlu dilengkapi", variant: "warning" },
   fail: { label: "Penting", variant: "destructive" },
 };
 

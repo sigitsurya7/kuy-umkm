@@ -92,7 +92,7 @@ async function Detail({ params }: Props) {
           {t.plan && !e && <span className="ml-2 text-destructive">(data hak paket tidak valid; periksa halaman Paket)</span>}
         </p>
         {manage && <PlanPicker endpoint={`${base}/plan`} current={t.plan?.id ?? null} plans={plans.map((p) => ({ id: p.id, name: p.name }))} />}
-        <dl className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border bg-border sm:grid-cols-2 lg:grid-cols-3">
+        <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <Item label="Produk" value={limit(t.usage.products, e?.maxProducts)} />
           <Item label="Gudang" value={limit(t.usage.warehouses, e?.maxWarehouses)} />
           <Item label="Anggota tim (selain pemilik)" value={limit(t.usage.staff, e?.maxStaff)} />
@@ -104,7 +104,7 @@ async function Detail({ params }: Props) {
 
       <section className="space-y-3">
         <h2 className="text-sm font-medium">Aktivitas</h2>
-        <dl className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border bg-border sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <Item label="Website" value={t.websitePublished ? "Sudah terbit" : "Belum terbit"} />
           <Item label="Pesanan (total)" value={formatNumber(t.usage.ordersTotal)} />
           <Item label="Pesanan (30 hari)" value={formatNumber(t.usage.orders30d)} />
@@ -150,9 +150,9 @@ async function Detail({ params }: Props) {
 
 function Item({ label, value }: { label: string; value: string }) {
   return (
-    <div className="bg-background px-4 py-3">
+    <div className="rounded-xl border bg-card px-4 py-3.5 shadow-xs">
       <dt className="text-xs text-muted-foreground">{label}</dt>
-      <dd className="mt-1 text-sm font-medium">{value}</dd>
+      <dd className="mt-1 text-sm font-semibold">{value}</dd>
     </div>
   );
 }

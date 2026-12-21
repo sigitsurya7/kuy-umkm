@@ -2,11 +2,11 @@ import type { OrderStatus } from "@/generated/prisma/client";
 import { Badge } from "@/components/ui/badge";
 import { ORDER_STATUS_LABEL } from "@/server/modules/commerce/labels";
 
-const VARIANT: Record<OrderStatus, "default" | "secondary" | "outline" | "destructive"> = {
-  PENDING: "default",
-  CONFIRMED: "secondary",
-  SHIPPED: "secondary",
-  COMPLETED: "outline",
+const VARIANT: Record<OrderStatus, "warning" | "info" | "success" | "outline"> = {
+  PENDING: "warning",
+  CONFIRMED: "info",
+  SHIPPED: "info",
+  COMPLETED: "success",
   CANCELLED: "outline",
   EXPIRED: "outline",
 };

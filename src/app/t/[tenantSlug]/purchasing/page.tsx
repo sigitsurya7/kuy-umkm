@@ -1,3 +1,4 @@
+import { PoStatusBadge } from "./po-status-badge";
 import { Plus } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -5,7 +6,6 @@ import { Suspense } from "react";
 import { z } from "zod";
 import { EmptyState, NoAccess, PageHeader } from "@/components/app/page-header";
 import { Pagination } from "@/components/app/pagination";
-import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { NativeSelect } from "@/components/ui/native-select";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -95,7 +95,7 @@ async function Purchasing({ params, searchParams }: Props) {
                     </span>
                   </TableCell>
                   <TableCell label="Status">
-                    <Badge variant={po.status === "RECEIVED" || po.status === "CANCELLED" ? "outline" : "secondary"}>{PO_STATUS_LABEL[po.status]}</Badge>
+                    <PoStatusBadge status={po.status} />
                   </TableCell>
                   <TableCell card="aside" className="text-right tabular-nums max-md:font-medium">{formatRupiah(po.total)}</TableCell>
                 </TableRow>

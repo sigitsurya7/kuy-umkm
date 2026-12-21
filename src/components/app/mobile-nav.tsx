@@ -7,36 +7,29 @@ import { useState } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import { NAV_ICONS, isNavActive, type NavItem } from "./side-nav";
-import { UserMenu } from "./user-menu";
 
 /** Up to this many destinations sit in the bottom bar; with more, the last slot opens the menu sheet. */
 const BAR_SLOTS = 5;
 
 /**
- * Phone navigation (< md): a compact top app bar and a bottom navigation bar
- * for the primary destinations, plus a "Menu" sheet with every destination
+ * Phone navigation (< md): a bottom navigation bar for the primary
+ * destinations (the top app bar is AppHeader), plus a "Menu" sheet with every destination
  * grouped. The item list is built on the server from the member's
  * permissions — the same list the desktop sidebar renders.
  */
 export function MobileNav({
   title,
-  subtitle,
-  homeHref,
   items,
   primary,
   extraLinks = [],
-  user,
   label,
 }: {
   title: string;
-  subtitle?: string;
-  homeHref: string;
   items: NavItem[];
   /** hrefs to put in the bottom bar, in order (only those present in `items`). */
   primary: string[];
   /** Account-level links shown at the end of the menu sheet. */
   extraLinks?: NavItem[];
-  user: { name: string; email: string };
   label: string;
 }) {
   const pathname = usePathname();
@@ -57,18 +50,6 @@ export function MobileNav({
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b bg-background/95 pt-(--safe-top) backdrop-blur supports-backdrop-filter:bg-background/80 md:hidden">
-        <div className="flex h-(--app-bar-h) items-center gap-3 px-4">
-          <Link href={homeHref} className="flex min-h-11 min-w-0 flex-1 flex-col justify-center rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
-            {subtitle && <span className="truncate text-[0.6875rem] leading-tight text-muted-foreground">{subtitle}</span>}
-            <span className="truncate text-[0.9375rem] leading-tight font-semibold">{title}</span>
-          </Link>
-          <div className="flex size-11 items-center justify-center">
-            <UserMenu name={user.name} email={user.email} />
-          </div>
-        </div>
-      </header>
-
       <nav
         aria-label={label}
         className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 pb-(--safe-bottom) backdrop-blur supports-backdrop-filter:bg-background/85 md:hidden"
@@ -91,7 +72,7 @@ export function MobileNav({
                 <span className={cn(pillClass, menuActive && "bg-primary/12 text-primary")}>
                   <LayoutGrid className="size-5" aria-hidden />
                 </span>
-                <span className={cn("max-w-full truncate", menuActive && "font-medium")}>Menu</span>
+                <span className={cn("max-w-full truncate", menuActive && "font-semibold")}>Menu</span>
               </button>
             </li>
           )}

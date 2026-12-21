@@ -79,16 +79,16 @@ function Group({ title, children }: { title: string; children: React.ReactNode }
   return (
     <section>
       <h2 className="text-sm font-medium">{title}</h2>
-      <dl className="mt-3 grid grid-cols-2 gap-px overflow-hidden rounded-lg border bg-border sm:grid-cols-3 lg:grid-cols-5">{children}</dl>
+      <dl className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">{children}</dl>
     </section>
   );
 }
 
 function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
-    <div className="bg-background px-4 py-3">
+    <div className="rounded-xl border bg-card px-4 py-3.5 shadow-xs">
       <dt className="text-xs text-muted-foreground">{label}</dt>
-      <dd className="mt-1 text-base font-medium tabular-nums">{value}</dd>
+      <dd className="mt-1 text-lg font-bold tracking-tight tabular-nums">{value}</dd>
       {hint && <dd className="mt-0.5 text-xs text-muted-foreground">{hint}</dd>}
     </div>
   );

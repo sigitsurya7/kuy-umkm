@@ -101,3 +101,65 @@ export async function getBusinessOverview(ctx: TenantContext, now = new Date()):
     };
   });
 }
+
+/**
+ * Counts behind the header's notification centre: open work the member can
+ * act on. Each figure is gated by the permission of the page it links to, so
+ * a member never sees counts for data they cannot open. Same definitions as
+ * the business overview (pending/attention orders, low stock).
+ */
+export type AttentionSummary = { pendingOrders: number | null; attentionOrders: number | null; lowStock: number | null };
+
+export async function getAttentionSummary(ctx: TenantContext): Promise<AttentionSummary> {
+  const showOrders = can(ctx, "orders.view");
+  const showStock = can(ctx, "inventory.view");
+  if (!showOrders && !showStock) return { pendingOrders: null, attentionOrders: null, lowStock: null };
+  const tenantId = ctx.tenantId;
+  return withTenant(tenantId, async (tx) => {
+    const pendingOrders = showOrders ? await tx.order.count({ where: { tenantId, status: "PENDING" } }) : null;
+    const attentionOrders = showOrders ? await tx.order.count({ where: { tenantId, needsAttention: true } }) : null;
+    const low = showStock
+      ? await tx.$queryRaw<{ n: bigint }[]>`
+          SELECT COUNT(*) AS n FROM (
+            SELECT v.id
+            FROM product_variants v
+            JOIN products p ON p.tenant_id = v.tenant_id AND p.id = v.product_id
+            LEFT JOIN inventory_balances b ON b.tenant_id = v.tenant_id AND b.variant_id = v.id
+            WHERE v.tenant_id = ${tenantId}::uuid
+              AND v.is_active AND p.track_inventory AND p.deleted_at IS NULL AND p.status <> 'ARCHIVED'
+            GROUP BY v.id
+            HAVING COALESCE(SUM(b.on_hand - b.reserved), 0) <= ${LOW_STOCK_THRESHOLD}
+          ) s`
+      : null;
+    return { pendingOrders, attentionOrders, lowStock: low ? Number(low[0]?.n ?? 0) : null };
+  });
+}
+
+/**
+ * Paid sales per day for the dashboard chart: the last `days` days ending
+ * today (Asia/Jakarta calendar days), same "paid sales" definition as above.
+ * Days without sales are returned with zero so the series is continuous.
+ */
+export type DailySales = { date: string; paidSales: number; paidOrders: number }[];
+
+export async function getDailySales(ctx: TenantContext, days = 14, now = new Date()): Promise<DailySales> {
+  authorize(ctx, "reports.view");
+  const tenantId = ctx.tenantId;
+  const rows = await withTenant(tenantId, (tx) => tx.$queryRaw<{ day: string; sales: bigint | null; orders: bigint }[]>`
+    SELECT to_char((o.placed_at AT TIME ZONE 'Asia/Jakarta')::date, 'YYYY-MM-DD') AS day,
+           SUM(o.total) AS sales, COUNT(*) AS orders
+    FROM orders o
+    WHERE o.tenant_id = ${tenantId}::uuid
+      AND o.payment_status = 'PAID' AND o.status <> 'CANCELLED'
+      AND o.placed_at >= ${new Date(now.getTime() - (days + 1) * DAY_MS)}
+    GROUP BY 1`);
+  const byDay = new Map(rows.map((r) => [r.day, r]));
+  const fmt = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit" });
+  const out: DailySales = [];
+  for (let i = days - 1; i >= 0; i--) {
+    const date = fmt.format(new Date(now.getTime() - i * DAY_MS));
+    const r = byDay.get(date);
+    out.push({ date, paidSales: r ? Number(r.sales ?? 0) : 0, paidOrders: r ? Number(r.orders) : 0 });
+  }
+  return out;
+}

@@ -56,8 +56,8 @@ async function Frame({ params, children }: { params: Props["params"]; children: 
     "--store-accent": palette.accent,
     "--store-accent-soft": palette.accentSoft,
     "--store-radius": template === "hangat" ? "1rem" : "0.5rem",
-    "--store-heading-font": theme.font === "serif" ? "var(--font-store-serif), Georgia, serif" : "var(--font-sans), system-ui, sans-serif",
-    fontFamily: theme.font === "serif" ? "var(--font-store-serif), Georgia, serif" : undefined,
+    "--store-heading-font": theme.font === "serif" ? "var(--font-store-serif), Georgia, serif" : "var(--font-geist), system-ui, sans-serif",
+    fontFamily: theme.font === "serif" ? "var(--font-store-serif), Georgia, serif" : "var(--font-geist), system-ui, sans-serif",
   };
 
   return (

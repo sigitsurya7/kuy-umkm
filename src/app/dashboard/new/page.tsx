@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Buat bisnis" };
 export default function NewBusinessPage() {
   return (
     <>
-      <h1 className="text-xl font-semibold tracking-tight">Buat bisnis</h1>
+      <h1 className="text-[1.375rem] leading-tight font-bold tracking-tight md:text-2xl">Buat bisnis</h1>
       <p className="mt-1 text-sm text-muted-foreground">
         Nama dan alamat ini bisa dipakai untuk website toko Anda. Nama bisnis dapat diubah kapan saja.
       </p>
